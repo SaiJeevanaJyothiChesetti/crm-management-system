@@ -320,36 +320,15 @@ select:focus {
   color: #64748b;
 }
 
-.bar-chart,
 .team-list,
 .activity-list {
   display: grid;
   gap: 14px;
 }
 
-.bar-row {
-  display: grid;
-  grid-template-columns: 110px 1fr 36px;
-  align-items: center;
-  gap: 12px;
-}
-
-.bar-row span {
-  color: #475569;
-  font-weight: 800;
-}
-
-.bar-track {
-  overflow: hidden;
-  height: 12px;
-  border-radius: 999px;
-  background: #e2e8f0;
-}
-
-.bar-track div {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #2563eb, #16a34a);
+.chart-frame {
+  width: 100%;
+  min-height: 260px;
 }
 
 .team-row,
@@ -505,6 +484,12 @@ td {
   background: #ffffff;
   padding: 14px;
   box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+  touch-action: none;
+}
+
+.kanban-over {
+  border-color: #2563eb;
+  background: #eff6ff;
 }
 
 .kanban-card p {
@@ -674,7 +659,4 @@ td {
     padding: 16px;
   }
 
-  .bar-row {
-    grid-template-columns: 86px 1fr 30px;
-  }
 }

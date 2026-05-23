@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import LoadingState from '../components/LoadingState'
-import SimpleBarChart from '../components/SimpleBarChart'
 import StatCard from '../components/StatCard'
 import api from '../services/api'
 import type { DashboardData } from '../types'
@@ -53,12 +61,17 @@ export default function Dashboard() {
             <h2>Lead Status</h2>
             <span>Current funnel</span>
           </div>
-          <SimpleBarChart
-            data={data.leadStatus.map((item) => ({
-              label: item.status,
-              value: item.count,
-            }))}
-          />
+          <div className="chart-frame">
+            <ResponsiveContainer width="100%" height={260}>
+              <BarChart data={data.leadStatus}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="status" tickLine={false} axisLine={false} />
+                <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+                <Tooltip />
+                <Bar dataKey="count" fill="#2563eb" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         <div className="panel">
