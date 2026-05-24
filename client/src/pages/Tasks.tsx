@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react'
+import { CheckCircle2, Plus } from 'lucide-react'
 import LoadingState from '../components/LoadingState'
 import { useToast } from '../context/ToastContext'
 import api from '../services/api'
@@ -46,15 +47,23 @@ export default function Tasks() {
   }
 
   const updateStatus = async (task: Task, status: TaskStatus) => {
-    await api.put(`/tasks/${task._id}`, { status })
-    notify('Task updated')
-    loadTasks()
+    try {
+      await api.put(`/tasks/${task._id}`, { status })
+      notify('Task updated')
+      loadTasks()
+    } catch {
+      notify('Could not update task', 'error')
+    }
   }
 
   const completeTask = async (task: Task) => {
-    await api.patch(`/tasks/${task._id}/complete`)
-    notify('Task completed')
-    loadTasks()
+    try {
+      await api.patch(`/tasks/${task._id}/complete`)
+      notify('Task completed')
+      loadTasks()
+    } catch {
+      notify('Could not complete task', 'error')
+    }
   }
 
   return (
@@ -74,12 +83,17 @@ export default function Tasks() {
           </select>
           <input type="date" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} />
           <input placeholder="Assigned to" value={form.assignedTo} onChange={(event) => setForm({ ...form, assignedTo: event.target.value })} required />
-          <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Add task'}</button>
+          <button type="submit" disabled={saving}>{saving ? 'Saving...' : <><Plus size={18} /> Add task</>}</button>
         </form>
       </section>
 
       <section className="task-grid">
-        {loading ? <LoadingState label="Loading tasks" /> : tasks.map((task) => (
+        {loading ? <LoadingState label="Loading tasks" /> : tasks.length === 0 ? (
+          <section className="panel empty-panel">
+            <h3>No tasks yet</h3>
+            <p>Create follow-up work for employees and track completion here.</p>
+          </section>
+        ) : tasks.map((task) => (
           <article className="task-card" key={task._id}>
             <div>
               <span className={`priority priority-${task.priority.toLowerCase()}`}>{task.priority}</span>
@@ -97,6 +111,7 @@ export default function Tasks() {
                 <option>Completed</option>
               </select>
               <button type="button" onClick={() => completeTask(task)} disabled={task.status === 'Completed'}>
+                <CheckCircle2 size={18} />
                 Complete
               </button>
             </div>

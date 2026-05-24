@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { CircleDollarSign, Clock3, ListChecks, Target, Trophy } from 'lucide-react'
 import LoadingState from '../components/LoadingState'
 import StatCard from '../components/StatCard'
 import api from '../services/api'
@@ -48,11 +49,11 @@ export default function Dashboard() {
   return (
     <div className="page-stack">
       <section className="stats-grid">
-        <StatCard label="Total Leads" value={data.stats.totalLeads} accent="#2563eb" />
-        <StatCard label="Converted Leads" value={data.stats.convertedLeads} accent="#16a34a" />
-        <StatCard label="Pending Follow-ups" value={data.stats.pendingFollowUps} accent="#f59e0b" />
-        <StatCard label="Monthly Revenue" value={currency.format(data.stats.monthlyRevenue)} accent="#dc2626" />
-        <StatCard label="Open Tasks" value={data.stats.openTasks} accent="#0f766e" />
+        <StatCard label="Total Leads" value={data.stats.totalLeads} accent="#2563eb" icon={Target} />
+        <StatCard label="Converted Leads" value={data.stats.convertedLeads} accent="#16a34a" icon={Trophy} />
+        <StatCard label="Pending Follow-ups" value={data.stats.pendingFollowUps} accent="#f59e0b" icon={Clock3} />
+        <StatCard label="Monthly Revenue" value={currency.format(data.stats.monthlyRevenue)} accent="#dc2626" icon={CircleDollarSign} />
+        <StatCard label="Open Tasks" value={data.stats.openTasks} accent="#0f766e" icon={ListChecks} />
       </section>
 
       <section className="dashboard-grid">

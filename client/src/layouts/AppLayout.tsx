@@ -1,11 +1,12 @@
+import { BarChart3, KanbanSquare, LogOut, Target, Workflow } from 'lucide-react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const links = [
-  { to: '/', label: 'Dashboard' },
-  { to: '/leads', label: 'Leads' },
-  { to: '/pipeline', label: 'Pipeline' },
-  { to: '/tasks', label: 'Tasks' },
+  { to: '/', label: 'Dashboard', icon: BarChart3 },
+  { to: '/leads', label: 'Leads', icon: Target },
+  { to: '/pipeline', label: 'Pipeline', icon: KanbanSquare },
+  { to: '/tasks', label: 'Tasks', icon: Workflow },
 ]
 
 export default function AppLayout() {
@@ -28,11 +29,15 @@ export default function AppLayout() {
           </div>
         </div>
         <nav>
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to}>
-              {link.label}
-            </NavLink>
-          ))}
+          {links.map((link) => {
+            const Icon = link.icon
+            return (
+              <NavLink key={link.to} to={link.to}>
+                <Icon size={18} />
+                {link.label}
+              </NavLink>
+            )
+          })}
         </nav>
       </aside>
 
@@ -43,6 +48,7 @@ export default function AppLayout() {
             <h1>{user?.name || 'Team member'}</h1>
           </div>
           <button className="ghost-button" type="button" onClick={handleLogout}>
+            <LogOut size={18} />
             Logout
           </button>
         </header>

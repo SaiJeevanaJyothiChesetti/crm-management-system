@@ -26,6 +26,16 @@ button {
   cursor: pointer;
 }
 
+button,
+.sidebar a,
+.ghost-button,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 button:disabled {
   cursor: not-allowed;
   opacity: 0.7;
@@ -140,6 +150,10 @@ select:focus {
 .auth-form button,
 .lead-form button,
 .task-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border-radius: 8px;
   background: #2563eb;
   color: #ffffff;
@@ -281,9 +295,26 @@ select:focus {
 }
 
 .stat-card p {
-  margin: 0 0 10px;
+  margin: 0;
   color: #64748b;
   font-weight: 800;
+}
+
+.stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stat-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #f8fafc;
 }
 
 .stat-card strong {
@@ -372,12 +403,41 @@ td small {
   min-height: 47px;
 }
 
+.secondary-button {
+  border: 1px solid #d7deea;
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+
 .task-form {
   grid-template-columns: 1.2fr 1.5fr 0.8fr 0.9fr 1fr auto;
 }
 
 .table-wrap {
   overflow-x: auto;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 220px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-field svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  color: #64748b;
+  transform: translateY(-50%);
+}
+
+.search-field input {
+  padding-left: 42px;
 }
 
 table {
@@ -408,6 +468,13 @@ td {
 .actions {
   display: flex;
   gap: 8px;
+}
+
+.empty-text {
+  margin: 0;
+  padding: 18px 0;
+  color: #64748b;
+  text-align: center;
 }
 
 .badge,
@@ -513,6 +580,22 @@ td {
   padding: 20px;
 }
 
+.empty-panel {
+  min-height: 220px;
+  align-content: center;
+  text-align: center;
+}
+
+.empty-panel h3 {
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.empty-panel p {
+  margin: 0;
+  color: #64748b;
+}
+
 .task-card h3 {
   margin: 10px 0 8px;
   color: #0f172a;
@@ -612,7 +695,8 @@ td {
   }
 
   .lead-form,
-  .task-form {
+  .task-form,
+  .toolbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -624,7 +708,8 @@ td {
   .dashboard-grid,
   .task-grid,
   .lead-form,
-  .task-form {
+  .task-form,
+  .toolbar {
     grid-template-columns: 1fr;
   }
 
